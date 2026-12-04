@@ -299,7 +299,7 @@ shinyServer(function(input, output, session) {
     MAAT <- mean(climtab$t)
     Deficit <- max(PET - AET, 0)
     Surplus <- max(MAP - AET, 0)
-    Sd <- 100-sAET/(PET+0.01)*100
+    Sd <- PET-sAET
     Sindex <- (1-(PET - Deficit)/(PET +0.0001))*100
     PPETRatio <- MAP/(PET +0.0001)
     Mindex <- (PPETRatio/(PPETRatio+1))*100

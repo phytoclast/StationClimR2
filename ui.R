@@ -13,7 +13,7 @@ fluidPage(
     htmlOutput("lon"),
     fluidRow(
       sliderInput(
-        'root', 'Effective root depth (cm)', 100, min = 0, max = 500, step = 10)),
+        'root', 'Effective root depth (cm)', 100, min = 0.01, max = 500, step = 10)),
     fluidRow(
       column(6,radioButtons("timeperiod", label = ("Time Period"),
                             choices = list('1961-1990 Normals' = '1990', 
