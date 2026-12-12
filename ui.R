@@ -21,7 +21,7 @@ fluidPage(
                                            '+2C Projections' = '2080'), 
                             selected = '1990')),
       column(6,radioButtons(
-        'soil','soil texture', choices = c('gravel'=0.04,sand=0.06535,'loam'=0.1104667,'muck'=0.5413333), selected =0.06535))),
+        'soil','soil texture', choices = c('gravel'=0.04,sand=0.06535,'loam'=0.1104667,'muck'=0.5413333), selected =0.1104667))),
     fluidRow(
       column(6,checkboxInput("saveselect", label = "Compare Station", value = FALSE)),
       column(6,checkboxInput("simplebar", label = "Simple Bar Graph", value = FALSE))),
@@ -66,7 +66,7 @@ fluidPage(
            radioButtons("RadioGraphtype",inline = T,  label = ("Select Graph"),
                         choiceNames = list(HTML("<font size=-3>Monthly"), 
                                            HTML("Summer × Winter"),
-                                           HTML("Summer × Moisture"), 
+                                           HTML("Thermal × Moisture"), 
                                            # HTML("Surplus × Deficit"),
                                            # HTML("Summer × pAET"),  
                                            # HTML("Winter × pAET"),

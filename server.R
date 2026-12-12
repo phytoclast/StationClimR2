@@ -315,6 +315,7 @@ shinyServer(function(input, output, session) {
     StationMeans$SP4 <- round(ifelse(StationMeans$SP3 >= 1, pmin(1-StationMeans$Deficit/150),0),15)
     StationMeans$SPindex <- StationMeans$SP1 + StationMeans$SP2 + StationMeans$SP3 + StationMeans$SP4 + 1 #Seasonal precipitation index
     StationMeans$Cindex <- pmin(pmax(StationMeans$Tcl,StationMeans$Tc-6)+3, StationMeans$Tc) #Cold index
+    StationMeans$lindex <- pmin(1.843e-05*exp(StationMeans$Cindex)+0.25*StationMeans$Cindex+18, StationMeans$Tg) #Thermal index
     StationMeans$Dindex <- StationMeans$Deficit/(StationMeans$Deficit + 100)
     StationMeans$Sindex <- StationMeans$Surplus/(StationMeans$Surplus + 100)
     StationMeans$Aindex <- StationMeans$p3AET/(StationMeans$p3AET + 100)
@@ -526,7 +527,7 @@ shinyServer(function(input, output, session) {
       geom_polygon(data=bmm4, mapping=aes(x=x, y=y, fill='subhumid'),alpha = 0.1)+
       geom_polygon(data=bmm5, mapping=aes(x=x, y=y, fill='humid'),alpha = 0.1)+
       geom_polygon(data=bmm6, mapping=aes(x=x, y=y, fill='perhumid'),alpha = 0.1)+
-      geom_point(data=StationMeans, mapping=aes(x=Mindex/100, y=Tg, color = "currentMLR"), size=2, shape = 16)+
+      geom_point(data=StationMeans, mapping=aes(x=Mindex/100, y=lindex, color = "currentMLR"), size=2, shape = 16)+
       scale_fill_manual("Legend", values = c("alpine" = "cyan",
                                              "cool" = "green",
                                              "mild" = "yellow",
@@ -543,8 +544,8 @@ shinyServer(function(input, output, session) {
                          name="MLRA",
                          breaks=c("currentMLR", "savedMLRA"),
                          labels=c(currentMLR, savedMLRA))+
-      scale_y_reverse(name= "Growing Season", breaks=c(0,6,12,18,24,30),
-                      labels=c('ice 0', 'alpine/arctic 6', 'cool 12', 'mild 18','warm 24','hot 30'))+
+      scale_y_reverse(name= "Thermal zone", breaks=c(0,6,12,18,24,30),
+                      labels=c('ice 0','alpine/arctic 6', 'subalpine/boreal 12 (-24)', 'montane/temperate 18 (0)','submontane/subtropical 24 (12)','tropical'), expand=FALSE)+
       scale_x_continuous(name= "P/PET Ratio", breaks=c(0, .1111, .2,0.3333,0.5,0.6667),
                          labels=c('perarid', 'arid 0.125', 'semiarid 0.25','subhumid 0.5','humid 1','perhumid 2'))+
       coord_fixed(ratio = 1/30,ylim = c(0,30), xlim = c(0, 1))+
