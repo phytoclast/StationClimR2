@@ -74,7 +74,70 @@ shinyServer(function(input, output, session) {
   })
   
   output$climplot <- renderPlot({ 
+    ############################### dataframe for later plots
+    alpine.moist=data.frame(y=c(0,0,6,6), x=c(0.5,1,1,0.5), zone='moist tundra')
+    alpine.dry=data.frame(y=c(0,0,6,6), x=c(0,0.5,0.5,0), zone='dry tundra')
     
+    boreal.rain=data.frame(y=c(6,6,12,12), x=c(0.667,1,1,0.667), zone='boreal rain forest')
+    boreal.moist=data.frame(y=c(6,6,12,12), x=c(0.5,0.667,0.667,0.5), zone='boreal moist forest')
+    boreal.dry=data.frame(y=c(6,6,18,18), x=c(0.333,0.5,0.5,0.333), zone='steppe')
+    boreal.semiarid=data.frame(y=c(6,6,18,18), x=c(0.2,0.333,0.333,0.2), zone='cool semidesert')
+    boreal.arid=data.frame(y=c(6,6,18,18), x=c(0,0.2,0.2,0), zone='cool desert')
+    
+    temperate.rain=data.frame(y=c(12,12,18,18), x=c(0.667,1,1,0.667), zone='temperate rain forest')
+    temperate.moist=data.frame(y=c(12,12,18,18), x=c(0.5,0.667,0.667,0.5), zone='temperate moist forest')
+    
+    subtropical.rain=data.frame(y=c(18,18,24,24), x=c(0.667,1,1,0.667), zone='subtropical rain forest')
+    subtropical.moist=data.frame(y=c(18,18,24,24), x=c(0.5,0.667,0.667,0.5), zone='subtropical moist forest')
+    subtropical.dry=data.frame(y=c(18,18,24,24), x=c(0.333,0.5,0.5,0.333), zone='subtropical chaparral')
+    subtropical.semiarid=data.frame(y=c(18,18,24,24), x=c(0.2,0.333,0.333,0.2), zone='subtropical semidesert')
+    subtropical.arid=data.frame(y=c(18,18,30,30), x=c(0,0.2,0.2,0), zone='warm desert')
+    
+    tropical.rain=data.frame(y=c(24,24,30,30), x=c(0.667,1,1,0.667), zone='tropical rain forest')
+    tropical.moist=data.frame(y=c(24,24,30,30), x=c(0.5,0.667,0.667,0.5), zone='tropical moist forest')
+    tropical.dry=data.frame(y=c(24,24,30,30), x=c(0.333,0.5,0.5,0.333), zone='tropical dry forest/savanna')
+    tropical.semiarid=data.frame(y=c(24,24,30,30), x=c(0.2,0.333,0.333,0.2), zone='tropical thorn woodland')
+    mtclasses <- rbind(alpine.moist,
+                       alpine.dry,
+                       boreal.rain,
+                       boreal.moist,
+                       boreal.dry,
+                       boreal.semiarid,
+                       boreal.arid,
+                       
+                       temperate.rain,
+                       temperate.moist,
+                       
+                       subtropical.rain,
+                       subtropical.moist,
+                       subtropical.dry,
+                       subtropical.semiarid,
+                       subtropical.arid,
+                       
+                       tropical.rain,
+                       tropical.moist,
+                       tropical.dry,
+                       tropical.semiarid
+    ) |> mutate(zone=factor(zone, levels = c("moist tundra",
+                                             "dry tundra",
+                                             "boreal rain forest",
+                                             "boreal moist forest",
+                                             "temperate rain forest",
+                                             "temperate moist forest",
+                                             "steppe",
+                                             "cool semidesert",
+                                             "cool desert",
+                                             "subtropical rain forest",
+                                             "subtropical moist forest",
+                                             "subtropical chaparral",
+                                             "subtropical semidesert",
+                                             "warm desert",
+                                             "tropical rain forest",
+                                             "tropical moist forest",
+                                             "tropical dry forest/savanna",
+                                             "tropical thorn woodland",
+                                             "tropical.arid")))
+    ###############################
     #parameters
     selected <- input$stationselect
     timeperiod <- input$timeperiod
@@ -503,43 +566,32 @@ shinyServer(function(input, output, session) {
     
     #climplot4 ----
     #moisture x temperature
-    bw1=data.frame(y=c(0,0,6,6), x=c(0,1,1,0))
-    bw2=data.frame(y=c(6,6,12,12), x=c(0,1,1,0))
-    bw3=data.frame(y=c(12,12,18,18), x=c(0,1,1,0))
-    bw4=data.frame(y=c(18,18,24,24), x=c(0,1,1,0))
-    bw5=data.frame(y=c(24,24,30,30), x=c(0,1,1,0))
     
-    bmm1=data.frame(y=c(0,0,30,30), x=c(0,0.1111,0.1111,0))
-    bmm2=data.frame(y=c(0,0,30,30), x=c(0.1111,0.2,0.2,0.1111))
-    bmm3=data.frame(y=c(0,0,30,30), x=c(0.2,0.3333,0.333,0.2))
-    bmm4=data.frame(y=c(0,0,30,30), x=c(0.3333,0.5,0.5,0.3333))
-    bmm5=data.frame(y=c(0,0,30,30), x=c(0.5,0.6667,0.6667,0.5))
-    bmm6=data.frame(y=c(0,0,30,30), x=c(0.6667,1,1,0.6667))
     climplot4 <- ggplot() +
-      geom_polygon(data=bw1, mapping=aes(x=x, y=y, fill='alpine'),alpha = 0.2)+
-      geom_polygon(data=bw2, mapping=aes(x=x, y=y, fill='cool'),alpha = 0.2)+
-      geom_polygon(data=bw3, mapping=aes(x=x, y=y, fill='mild'),alpha = 0.2)+
-      geom_polygon(data=bw4, mapping=aes(x=x, y=y, fill='warm'),alpha = 0.2)+
-      geom_polygon(data=bw5, mapping=aes(x=x, y=y, fill='hot'),alpha = 0.2)+
-      geom_polygon(data=bmm1, mapping=aes(x=x, y=y, fill='perarid'),alpha = 0.1)+
-      geom_polygon(data=bmm2, mapping=aes(x=x, y=y, fill='arid'),alpha = 0.1)+
-      geom_polygon(data=bmm3, mapping=aes(x=x, y=y, fill='semiarid'),alpha = 0.1)+
-      geom_polygon(data=bmm4, mapping=aes(x=x, y=y, fill='subhumid'),alpha = 0.1)+
-      geom_polygon(data=bmm5, mapping=aes(x=x, y=y, fill='humid'),alpha = 0.1)+
-      geom_polygon(data=bmm6, mapping=aes(x=x, y=y, fill='perhumid'),alpha = 0.1)+
+      geom_polygon(data=mtclasses, mapping=aes(x=x, y=y, fill=zone),alpha = 0.6)+
+      
       geom_point(data=StationMeans, mapping=aes(x=Mindex/100, y=lindex, color = "currentMLR"), size=2, shape = 16)+
-      scale_fill_manual("Legend", values = c("alpine" = "cyan",
-                                             "cool" = "green",
-                                             "mild" = "yellow",
-                                             "warm" = "orange",
-                                             "hot" = "red",
-                                             "perarid" = "red",
-                                             "arid" = "orange",
-                                             "semiarid" = "yellow",
-                                             "subhumid" = "green",
-                                             "humid" = "cyan",
-                                             "perhumid" = "blue"
-      ),guide = 'none')+
+      scale_fill_manual("Legend", values = c("moist tundra" = "#bdfad5",
+                                             "dry tundra" = "#d9ec9a",
+                                             "boreal rain forest" = "#45A777FF",
+                                             "boreal moist forest" = "#4c802f",
+                                             "steppe" = "#f2df91",
+                                             "cool semidesert" = "#d8b62f",
+                                             "cool desert" = "#aa912c",
+                                             "temperate rain forest" = "#59D57BFF",
+                                             "temperate moist forest" = "#74dd37",
+                                             "temperate.dry" = "#f2df91",
+                                             "temperate.semiarid" = "#d8b62f",
+                                             "temperate.arid" = "#aa912c",
+                                             "subtropical rain forest" = "#4E747A",
+                                             "subtropical moist forest" = "#8ab416",
+                                             "subtropical chaparral" = "#caa3d8",
+                                             "subtropical semidesert" = "#bb53e1",
+                                             "warm desert" = "#B45860",
+                                             "tropical rain forest" = "#107399",
+                                             "tropical moist forest" = "#0db154",
+                                             "tropical dry forest/savanna" = "#f8aab7",
+                                             "tropical thorn woodland" = "#e7657b"))+
       scale_color_manual(values=c("black", "red"), 
                          name="MLRA",
                          breaks=c("currentMLR", "savedMLRA"),
@@ -547,7 +599,7 @@ shinyServer(function(input, output, session) {
       scale_y_reverse(name= "Thermal zone", breaks=c(0,6,12,18,24,30),
                       labels=c('ice 0','alpine/arctic 6', 'subalpine/boreal 12 (-24)', 'montane/temperate 18 (0)','submontane/subtropical 24 (12)','tropical'), expand=FALSE)+
       scale_x_continuous(name= "P/PET Ratio", breaks=c(0, .1111, .2,0.3333,0.5,0.6667),
-                         labels=c('perarid', 'arid 0.125', 'semiarid 0.25','subhumid 0.5','humid 1','perhumid 2'))+
+                         labels=c('perarid', 'arid 0.125', 'semiarid 0.25','subhumid 0.5','humid 1','perhumid 2'), expand=FALSE)+
       coord_fixed(ratio = 1/30,ylim = c(0,30), xlim = c(0, 1))+
       
       labs(title = paste("Climate of ",StationMeans[1,]$SLabel, "", sep=""))+
